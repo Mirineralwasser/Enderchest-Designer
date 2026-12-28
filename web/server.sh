@@ -123,6 +123,7 @@ regeln() {
 root $W/aktuell; index index.html; server_tokens off;
 access_log off; error_log /var/log/nginx/error.log crit;
 gzip on; gzip_min_length 1000; gzip_types text/css text/javascript application/javascript application/json application/manifest+json;
+$(d=$(cat $E/domain); [ -z "$d" ] || echo "if (\$host = www.$d) { return 301 \$scheme://$d\$request_uri; }")
 add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://www.hugosmp.net; img-src 'self' data: blob: https://www.hugosmp.net; font-src 'self' https://www.hugosmp.net; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
 add_header X-Content-Type-Options nosniff always;
 add_header Referrer-Policy no-referrer always;
